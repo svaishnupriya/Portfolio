@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaishnupriya S — AI Creator & Storyteller</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=DM+Sans:wght@200;300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --white:#ffffff;
+  --off:#faf9f7;
+  --cream:#f4f0ea;
+  --dark:#1a1612;
+  --mid:#5a5550;
+  --dim:#9a9590;
+  --rose:#c9847a;
+  --gold:#b8953f;
+  --accent:#2d2d2d;
+  --line:rgba(26,22,18,.08);
+  --line2:rgba(184,149,63,.2);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#dot{position:fixed;width:7px;height:7px;background:var(--dark);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:all .15s;}
+#ring{position:fixed;width:32px;height:32px;border:1.5px solid rgba(26,22,18,.3);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .12s ease;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:24px 64px;
+  transition:all .5s;
+}
+nav.stuck{
+  background:rgba(255,255,255,.96);
+  padding:16px 64px;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(20px);
+  box-shadow:0 2px 30px rgba(0,0,0,.04);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;letter-spacing:5px;
+  color:var(--dark);text-transform:uppercase;
+}
+.logo span{color:var(--gold);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{
+  font-size:10px;font-weight:400;letter-spacing:3px;
+  text-transform:uppercase;color:var(--mid);
+  text-decoration:none;transition:color .3s;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;
+  height:1px;background:var(--dark);
+  transform:scaleX(0);transition:transform .3s;transform-origin:left;
+}
+.nav-links a:hover{color:var(--dark);}
+.nav-links a:hover::after{transform:scaleX(1);}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:140px 64px 80px;background:var(--white);position:relative;
+}
+/* Animated soft circle behind text */
+.hero-left::before{
+  content:'';position:absolute;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,132,122,.07) 0%,transparent 70%);
+  top:-100px;left:-100px;
+  animation:pulse 6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+
+.hero-right{
+  background:var(--cream);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+/* Floating soft shapes */
+.shape{position:absolute;border-radius:50%;animation:floatShape 8s ease-in-out infinite;}
+.sh1{width:320px;height:320px;background:radial-gradient(circle,rgba(184,149,63,.1),transparent 70%);top:-60px;right:-60px;animation-delay:0s;}
+.sh2{width:200px;height:200px;background:radial-gradient(circle,rgba(201,132,122,.08),transparent 70%);bottom:60px;left:30px;animation-delay:3s;}
+.sh3{width:140px;height:140px;background:radial-gradient(circle,rgba(184,149,63,.07),transparent 70%);top:40%;right:20%;animation-delay:5s;}
+@keyframes floatShape{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-24px) scale(1.04)}}
+
+.hero-art-inner{position:relative;z-index:2;text-align:center;}
+.big-v{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(160px,22vw,260px);
+  font-weight:700;font-style:italic;
+  color:rgba(26,22,18,.05);
+  line-height:1;user-select:none;
+  animation:breathe 7s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.art-label{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  white-space:nowrap;
+}
+.art-role{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(22px,2.5vw,34px);color:var(--dark);font-weight:400;
+}
+.art-sub{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-top:10px;font-weight:400;}
+
+/* Animated thin lines */
+.thin-line{position:absolute;background:var(--line);animation:linePulse 4s ease-in-out infinite;}
+.tl1{width:1px;height:180px;top:10%;left:15%;animation-delay:0s;}
+.tl2{width:1px;height:100px;bottom:15%;right:20%;animation-delay:2s;}
+.tl3{height:1px;width:120px;top:30%;right:10%;animation-delay:1s;}
+@keyframes linePulse{0%,100%{opacity:.2}50%{opacity:.6}}
+
+/* Hero text */
+.eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-weight:400;
+  margin-bottom:28px;
+  opacity:0;animation:slideUp .9s .2s forwards;
+}
+.eline{width:36px;height:1px;background:var(--gold);}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(50px,6.5vw,88px);
+  font-weight:600;line-height:.95;
+  opacity:0;animation:slideUp .9s .35s forwards;
+}
+.hero-name em{font-style:italic;color:var(--rose);display:block;}
+.hero-tagline{
+  font-size:14px;font-weight:300;line-height:1.9;
+  color:var(--mid);max-width:400px;margin-top:24px;
+  opacity:0;animation:slideUp .9s .5s forwards;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;
+  opacity:0;animation:slideUp .9s .65s forwards;
+}
+.hchip{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  padding:7px 16px;border:1px solid var(--line);
+  color:var(--mid);font-weight:400;transition:all .3s;background:transparent;
+}
+.hchip:hover{border-color:var(--dark);color:var(--dark);}
+.hero-actions{
+  display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;
+  opacity:0;animation:slideUp .9s .8s forwards;
+}
+.btn-dark{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:500;
+  padding:15px 34px;background:var(--dark);color:var(--white);
+  text-decoration:none;transition:all .35s;
+}
+.btn-dark:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.12);}
+.btn-outline{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;font-weight:400;
+  padding:15px 34px;border:1.5px solid var(--line);color:var(--dark);
+  text-decoration:none;transition:all .35s;
+}
+.btn-outline:hover{border-color:var(--dark);}
+
+.hero-scroll{
+  position:absolute;bottom:40px;left:64px;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:slideUp .9s 1.1s forwards;
+}
+.sc-bar{width:50px;height:1px;background:var(--dim);position:relative;overflow:hidden;}
+.sc-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--dark);animation:slideBar 2.5s ease-in-out infinite;}
+@keyframes slideBar{0%{left:-100%}50%,100%{left:100%}}
+.sc-txt{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* ===== MARQUEE ===== */
+.marquee{background:var(--dark);padding:16px 0;overflow:hidden;display:flex;}
+.marquee-t{display:inline-flex;animation:mq 20s linear infinite;white-space:nowrap;}
+.marquee-t span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,.5);padding:0 36px;font-weight:300;}
+.marquee-t span b{color:var(--gold);font-weight:400;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ===== SERVICES ===== */
+#services{padding:120px 64px;background:var(--white);}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:14px;
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:18px;
+}
+.sec-eyebrow::before{content:'';width:28px;height:1px;background:var(--gold);}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.5vw,58px);font-weight:600;line-height:1.1;margin-bottom:60px;}
+.sec-title em{font-style:italic;color:var(--rose);}
+
+.svc-list{display:flex;flex-direction:column;gap:0;max-width:1050px;}
+.svc{
+  display:grid;grid-template-columns:64px 1fr 260px 50px;
+  align-items:center;gap:32px;
+  padding:30px 36px;border:1px solid var(--line);
+  margin-bottom:2px;transition:all .45s;position:relative;overflow:hidden;
+  background:var(--white);cursor:default;
+}
+.svc::after{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:3px;background:var(--dark);
+  transform:scaleY(0);transition:transform .4s;transform-origin:bottom;
+}
+.svc:hover{background:var(--off);border-color:rgba(26,22,18,.15);transform:translateX(6px);}
+.svc:hover::after{transform:scaleY(1);}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:rgba(26,22,18,.12);}
+.svc-body h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.svc-body p{font-size:12px;font-weight:300;color:var(--mid);line-height:1.7;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.sv-tag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;background:var(--cream);color:var(--mid);}
+.svc-arr{font-size:18px;color:var(--line);transition:all .4s;justify-self:end;}
+.svc:hover .svc-arr{color:var(--dark);transform:translateX(4px);}
+
+/* ===== WORK ===== */
+#work{padding:120px 64px;background:var(--off);}
+
+.work-cat{margin-bottom:80px;}
+.wcat-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:16px;border-bottom:2px solid var(--dark);margin-bottom:24px;
+}
+.wcat-name{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;}
+.wcat-name em{font-style:italic;color:var(--rose);}
+.wcat-cnt{font-family:'Space Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:2px;}
+
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.wcard{
+  position:relative;overflow:hidden;display:block;
+  text-decoration:none;aspect-ratio:4/3;
+  background:var(--white);
+  box-shadow:0 2px 20px rgba(0,0,0,.06);
+  transition:all .45s;
+}
+.wcard:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.1);}
+.wcard-bg{
+  width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;position:relative;
+  transition:transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.wcard:hover .wcard-bg{transform:scale(1.05);}
+/* Soft pastel gradients — elegant light tones */
+.g1{background:linear-gradient(145deg,#f8f0f0,#f0e8e4);}
+.g2{background:linear-gradient(145deg,#f0f4f8,#e4ecf0);}
+.g3{background:linear-gradient(145deg,#f8f4e8,#f0ece0);}
+.g4{background:linear-gradient(145deg,#f0f0f8,#e4e8f4);}
+.g5{background:linear-gradient(145deg,#f4f0f8,#ece4f0);}
+.g6{background:linear-gradient(145deg,#f0f8f0,#e4f0e8);}
+.g7{background:linear-gradient(145deg,#f8f0f4,#f0e4ec);}
+.g8{background:linear-gradient(145deg,#f8f8f0,#f0f0e4);}
+.wcard-emoji{font-size:38px;margin-bottom:12px;position:relative;z-index:1;}
+.wcard-title{
+  font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;
+  color:var(--dark);text-align:center;padding:0 16px;line-height:1.4;
+  position:relative;z-index:1;
+}
+.wcard-meta{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:6px;position:relative;z-index:1;}
+.wcard-hover{
+  position:absolute;inset:0;background:rgba(26,22,18,.75);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .4s;z-index:3;
+}
+.wcard:hover .wcard-hover{opacity:1;}
+.view-lnk{
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--white);border-bottom:1px solid rgba(255,255,255,.4);
+  padding-bottom:3px;
+}
+/* Top gold line on hover */
+.wcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--rose));
+  transform:scaleX(0);transition:transform .4s;z-index:4;
+}
+.wcard:hover::before{transform:scaleX(1);}
+
+.story-note{
+  margin-top:12px;font-size:11px;font-weight:300;
+  color:var(--dim);font-style:italic;
+}
+
+/* ===== PROCESS ===== */
+#process{padding:120px 64px;background:var(--white);}
+.proc-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--line);max-width:1050px;margin-top:60px;}
+.pstep{
+  background:var(--white);padding:48px 32px;
+  position:relative;overflow:hidden;transition:background .4s;
+}
+.pstep::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--dark),var(--gold));
+  transform:scaleX(0);transition:transform .5s;transform-origin:left;
+}
+.pstep:hover{background:var(--off);}
+.pstep:hover::after{transform:scaleX(1);}
+.pstep-n{
+  font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:700;
+  color:rgba(26,22,18,.06);line-height:1;margin-bottom:24px;transition:color .4s;
+}
+.pstep:hover .pstep-n{color:rgba(26,22,18,.12);}
+.pstep-dot{width:6px;height:6px;background:var(--dark);border-radius:50%;margin-bottom:18px;}
+.pstep-t{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--dark);margin-bottom:10px;}
+.pstep-d{font-size:12px;color:var(--mid);line-height:1.8;font-weight:300;}
+
+/* ===== ABOUT ===== */
+#about{padding:120px 64px;background:var(--cream);}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;max-width:1100px;}
+.about-text p{font-size:14px;font-weight:300;line-height:2;color:var(--mid);margin-bottom:16px;}
+.about-text strong{color:var(--dark);font-weight:500;}
+.edu-card{
+  margin-top:36px;padding:30px;background:var(--white);
+  box-shadow:0 4px 30px rgba(0,0,0,.06);
+  border-left:3px solid var(--dark);
+}
+.edu-lbl{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.edu-deg{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--dark);margin-bottom:4px;}
+.edu-col{font-size:12px;color:var(--mid);margin-bottom:12px;}
+.edu-gpa{
+  display:inline-block;font-family:'Space Mono',monospace;font-size:10px;
+  letter-spacing:2px;background:var(--dark);color:var(--white);padding:5px 14px;
+}
+
+.about-r{display:flex;flex-direction:column;gap:2px;background:var(--line);}
+.trait-box{
+  background:var(--white);padding:30px 28px;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.trait-box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:0;
+  background:linear-gradient(90deg,rgba(184,149,63,.06),transparent);
+  transition:width .4s;
+}
+.trait-box:hover{background:var(--off);}
+.trait-box:hover::before{width:100%;}
+.t-icon{font-size:24px;margin-bottom:10px;display:block;position:relative;z-index:1;}
+.t-name{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--dark);margin-bottom:6px;position:relative;z-index:1;}
+.t-desc{font-size:12px;color:var(--mid);line-height:1.7;font-weight:300;position:relative;z-index:1;}
+
+/* ===== CONTACT ===== */
+#contact{padding:120px 64px;background:var(--white);text-align:center;position:relative;}
+#contact::before{content:'';position:absolute;top:0;left:64px;right:64px;height:1px;background:var(--line);}
+.contact-eyebrow{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.contact-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(48px,7vw,96px);font-weight:700;line-height:.95;margin-bottom:18px;
+}
+.contact-title em{font-style:italic;color:var(--rose);}
+.contact-sub{font-size:14px;color:var(--mid);max-width:440px;margin:0 auto 56px;line-height:1.9;font-weight:300;}
+
+.cboxes{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;max-width:950px;margin:0 auto;background:var(--line);}
+.cbox{
+  background:var(--white);padding:44px 22px;
+  text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:14px;
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.cbox::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--dark);transform:scaleX(0);transition:transform .4s;
+}
+.cbox:hover{background:var(--off);transform:translateY(-4px);}
+.cbox:hover::after{transform:scaleX(1);}
+.cbox-icon{font-size:26px;}
+.cbox-lbl{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--dark);}
+.cbox-val{font-family:'Space Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:1px;text-align:center;}
+
+/* FOOTER */
+footer{
+  background:var(--dark);padding:26px 64px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:600;letter-spacing:5px;color:var(--white);text-transform:uppercase;}
+.f-logo span{color:var(--gold);}
+.f-copy{font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,.3);letter-spacing:2px;}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s ease;}
+.rv.left{transform:translateX(-36px);}
+.rv.right{transform:translateX(36px);}
+.rv.up{transform:translateY(50px);}
+.rv.on{opacity:1;transform:none;}
+
+/* STAGGER CHILDREN */
+.stagger > *{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.stagger.on > *:nth-child(1){opacity:1;transform:none;transition-delay:.05s;}
+.stagger.on > *:nth-child(2){opacity:1;transform:none;transition-delay:.15s;}
+.stagger.on > *:nth-child(3){opacity:1;transform:none;transition-delay:.25s;}
+.stagger.on > *:nth-child(4){opacity:1;transform:none;transition-delay:.35s;}
+.stagger.on > *:nth-child(5){opacity:1;transform:none;transition-delay:.45s;}
+
+@media(max-width:900px){
+  nav{padding:16px 24px;} .nav-links{display:none;}
+  #hero{grid-template-columns:1fr;} .hero-right{display:none;}
+  .hero-left{padding:120px 28px 80px;}
+  #services,#work,#process,#about,#contact{padding:80px 24px;}
+  .svc{grid-template-columns:48px 1fr;gap:16px;} .svc-tags,.svc-arr{display:none;}
+  .proc-wrap{grid-template-columns:1fr 1fr;}
+  .about-inner{grid-template-columns:1fr;gap:40px;}
+  .cboxes{grid-template-columns:1fr 1fr;}
+  footer{flex-direction:column;gap:10px;text-align:center;padding:24px;}
+}
+</style>
+</head>
+<body>
+
+<div id="dot"></div>
+<div id="ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="logo">Vaishnu<span>priya</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="eyebrow"><div class="eline"></div>Available for Freelance · 2026</div>
+    <h1 class="hero-name">
+      Vaishnupriya S<br>
+      <em>AI Creator &amp;</em>
+      Storyteller
+    </h1>
+    <p class="hero-tagline">I'm a beginner AI content creator crafting AI-powered animated story videos, digital fashion affiliate content, and social media storytelling — turning ideas into visual experiences.</p>
+    <div class="hero-chips">
+      <span class="hchip">🎬 Animated Stories</span>
+      <span class="hchip">🛍️ AI Affiliate</span>
+      <span class="hchip">✂️ Video Editing</span>
+      <span class="hchip">📖 Storytelling</span>
+      <span class="hchip">📱 Social Media</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#work" class="btn-dark">My Work</a>
+      <a href="https://www.instagram.com/velouratwist" target="_blank" class="btn-outline">📿 Shop Bracelets</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="sc-bar"></div>
+      <span class="sc-txt">Scroll to explore</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="shape sh1"></div>
+    <div class="shape sh2"></div>
+    <div class="shape sh3"></div>
+    <div class="thin-line tl1"></div>
+    <div class="thin-line tl2"></div>
+    <div class="thin-line tl3"></div>
+    <div class="hero-art-inner">
+      <div class="big-v">V</div>
+      <div class="art-label">
+        <div class="art-role">AI Creator &amp;<br>Storyteller</div>
+        <div class="art-sub">Tamil · English · AI Voiceover</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-t">
+    <span>Animated Stories</span><span><b>✦</b></span>
+    <span>AI Affiliate Marketing</span><span><b>✦</b></span>
+    <span>Video Editing</span><span><b>✦</b></span>
+    <span>Storytelling</span><span><b>✦</b></span>
+    <span>Social Media Content</span><span><b>✦</b></span>
+    <span>Tamil &amp; English</span><span><b>✦</b></span>
+    <span>AI Voiceover</span><span><b>✦</b></span>
+    <span>Meesho Affiliate</span><span><b>✦</b></span>
+    <!-- duplicate -->
+    <span>Animated Stories</span><span><b>✦</b></span>
+    <span>AI Affiliate Marketing</span><span><b>✦</b></span>
+    <span>Video Editing</span><span><b>✦</b></span>
+    <span>Storytelling</span><span><b>✦</b></span>
+    <span>Social Media Content</span><span><b>✦</b></span>
+    <span>Tamil &amp; English</span><span><b>✦</b></span>
+    <span>AI Voiceover</span><span><b>✦</b></span>
+    <span>Meesho Affiliate</span><span><b>✦</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="rv"><div class="sec-eyebrow">What I Offer</div>
+  <h2 class="sec-title">My <em>Services</em></h2></div>
+  <div class="svc-list stagger">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-body"><h3>Digital Animated Stories</h3><p>Full AI-powered story videos — script, AI images, animation, final edit. Stories in Tamil & English with AI voiceovers.</p></div>
+      <div class="svc-tags"><span class="sv-tag">Script</span><span class="sv-tag">AI Images</span><span class="sv-tag">Animation</span><span class="sv-tag">Tamil & English</span><span class="sv-tag">AI Voiceover</span></div>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-body"><h3>AI Affiliate Marketing</h3><p>Outfit showcase reels using AI digital models — stylish content for Meesho and fashion affiliate platforms.</p></div>
+      <div class="svc-tags"><span class="sv-tag">AI Models</span><span class="sv-tag">Outfit Reels</span><span class="sv-tag">Meesho</span><span class="sv-tag">Fashion</span></div>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-body"><h3>Video Editing</h3><p>Raw footage transformed into polished reels — transitions, captions, music, and effects for social media.</p></div>
+      <div class="svc-tags"><span class="sv-tag">Reels</span><span class="sv-tag">Shorts</span><span class="sv-tag">Captions</span><span class="sv-tag">Effects</span></div>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-body"><h3>Storytelling</h3><p>Emotionally rich narratives for brands, kids, and social media — in Tamil and English with AI voiceover options.</p></div>
+      <div class="svc-tags"><span class="sv-tag">Brand Stories</span><span class="sv-tag">Kids</span><span class="sv-tag">Tamil</span><span class="sv-tag">English</span></div>
+      <div class="svc-arr">→</div>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-body"><h3>Social Media Content</h3><p>Complete Instagram content — reels, posts, highlights, Canva edits. I run my own bracelet business @velouratwist.</p></div>
+      <div class="svc-tags"><span class="sv-tag">Instagram</span><span class="sv-tag">Canva</span><span class="sv-tag">Product Posts</span></div>
+      <div class="svc-arr">→</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="rv"><div class="sec-eyebrow">Portfolio</div>
+  <h2 class="sec-title">Real <em>Work</em></h2></div>
+
+  <!-- Animated Stories -->
+  <div class="work-cat rv">
+    <div class="wcat-head">
+      <div class="wcat-name">🎬 Animated <em>Stories</em></div>
+      <div class="wcat-cnt">04 works</div>
+    </div>
+    <div class="wgrid stagger">
+      <a class="wcard" href="https://www.instagram.com/reel/DXb5H6KgUfo/?igsh=ZzllcTVmYjNnZXhi" target="_blank">
+        <div class="wcard-bg g1"><div class="wcard-emoji">🐱</div><div class="wcard-title">Two Kittens, Two Lives</div><div class="wcard-meta">AI Animated Story</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+      <a class="wcard" href="https://www.instagram.com/reel/DXUQ59CDCBo/?igsh=ZGVrNWp1NDIxemh6" target="_blank">
+        <div class="wcard-bg g2"><div class="wcard-emoji">🏠</div><div class="wcard-title">Hostel Life of a Girl on Sundays</div><div class="wcard-meta">AI Animated Story</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+      <a class="wcard" href="https://www.instagram.com/reel/DXR7JLPDEQQ/?igsh=eDFxNDY3NmlpOHAx" target="_blank">
+        <div class="wcard-bg g3"><div class="wcard-emoji">⭐</div><div class="wcard-title">Small Dream, Big Sacrifice</div><div class="wcard-meta">AI Animated Story</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+      <a class="wcard" href="https://www.instagram.com/reel/DXenCSMDPUu/?igsh=dmFobmdxdGgzaHdn" target="_blank">
+        <div class="wcard-bg g4"><div class="wcard-emoji">🍵</div><div class="wcard-title">Solo Night Tea Date</div><div class="wcard-meta">AI Animated Story</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- AI Affiliate -->
+  <div class="work-cat rv">
+    <div class="wcat-head">
+      <div class="wcat-name">🛍️ AI Affiliate <em>Marketing</em></div>
+      <div class="wcat-cnt">02 works</div>
+    </div>
+    <div class="wgrid stagger">
+      <a class="wcard" href="https://www.instagram.com/reel/DXTzltLjJVl/?igsh=YmR2ZHJoZTZpM3B0" target="_blank">
+        <div class="wcard-bg g5"><div class="wcard-emoji">👗</div><div class="wcard-title">Outfit Reel — AI Model #1</div><div class="wcard-meta">Meesho Affiliate</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+      <a class="wcard" href="https://www.instagram.com/reel/DWBHd6ogYGP/?igsh=OHpmZWM1YmloNDBz" target="_blank">
+        <div class="wcard-bg g7"><div class="wcard-emoji">✨</div><div class="wcard-title">Outfit Reel — AI Model #2</div><div class="wcard-meta">Meesho Affiliate</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on Instagram</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Storytelling -->
+  <div class="work-cat rv">
+    <div class="wcat-head">
+      <div class="wcat-name">📖 <em>Storytelling</em></div>
+      <div class="wcat-cnt">01 work</div>
+    </div>
+    <div class="wgrid stagger">
+      <a class="wcard" href="https://youtube.com/shorts/yEJ5Is-P_j0?si=siA-yrTxDDpPXMtJ" target="_blank">
+        <div class="wcard-bg g6"><div class="wcard-emoji">🎙️</div><div class="wcard-title">Story in Tamil</div><div class="wcard-meta">YouTube Short</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Watch on YouTube</span></div>
+      </a>
+    </div>
+    <p class="story-note">🌐 Also available in English · AI Voiceover versions on request</p>
+  </div>
+
+  <!-- Canva & Business -->
+  <div class="work-cat rv">
+    <div class="wcat-head">
+      <div class="wcat-name">🎨 Canva Edits &amp; <em>Business</em></div>
+      <div class="wcat-cnt">02 works</div>
+    </div>
+    <div class="wgrid stagger">
+      <a class="wcard" href="https://www.instagram.com/p/DVon6l0AeUR/?igsh=Nm00eXJwOTQzazMy" target="_blank">
+        <div class="wcard-bg g8"><div class="wcard-emoji">🎨</div><div class="wcard-title">Canva Edit Post</div><div class="wcard-meta">Social Media Design</div></div>
+        <div class="wcard-hover"><span class="view-lnk">View on Instagram</span></div>
+      </a>
+      <a class="wcard" href="https://www.instagram.com/velouratwist" target="_blank">
+        <div class="wcard-bg g1"><div class="wcard-emoji">📿</div><div class="wcard-title">Veloura Twist</div><div class="wcard-meta">Bead Bracelet · @velouratwist</div></div>
+        <div class="wcard-hover"><span class="view-lnk">Visit Instagram</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="rv"><div class="sec-eyebrow">How I Work</div>
+  <h2 class="sec-title">The <em>Process</em></h2></div>
+  <div class="proc-wrap stagger">
+    <div class="pstep"><div class="pstep-n">01</div><div class="pstep-dot"></div><div class="pstep-t">Script & Story</div><div class="pstep-d">I write the full story — characters, scenes, and emotional narrative from scratch</div></div>
+    <div class="pstep"><div class="pstep-n">02</div><div class="pstep-dot"></div><div class="pstep-t">AI Image Gen</div><div class="pstep-d">Each scene comes to life through AI image generation, visual by visual</div></div>
+    <div class="pstep"><div class="pstep-n">03</div><div class="pstep-dot"></div><div class="pstep-t">AI Video</div><div class="pstep-d">Images animated using AI video tools — motion, transitions, and cinematic effects</div></div>
+    <div class="pstep"><div class="pstep-n">04</div><div class="pstep-dot"></div><div class="pstep-t">Final Edit</div><div class="pstep-d">Voiceover, music, captions added — polished and ready to publish anywhere</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-l rv left">
+      <div class="sec-eyebrow">About Me</div>
+      <h2 class="sec-title">The <em>Creator</em></h2>
+      <div class="about-text">
+        <p>I'm <strong>Vaishnupriya S</strong> — a multi-creative freelancer using AI tools to tell stories, sell products, and build brands. I turn ideas into engaging visual content that people feel.</p>
+        <p>I tell stories in <strong>Tamil and English</strong>, and use AI voiceovers to reach any audience. I also run my own bead bracelet business <strong>@velouratwist</strong> on Instagram — so I understand real audience engagement.</p>
+        <p>Self-motivated, flexible, and always learning — I bring <strong>genuine creativity</strong> to every project.</p>
+      </div>
+      <div class="edu-card">
+        <div class="edu-lbl">Education</div>
+        <div class="edu-deg">B.E. Computer Science Engineering</div>
+        <div class="edu-col">National Engineering College</div>
+        <div class="edu-col" style="font-size:11px;color:var(--gold);margin-bottom:8px;">2019 – 2023</div>
+        <span class="edu-gpa">CGPA · 8.1</span>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line);">
+          <div class="edu-lbl" style="margin-bottom:10px;">Editing Tools</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="sv-tag">CapCut Pro</span>
+            <span class="sv-tag">InShot</span>
+            <span class="sv-tag">VN Edits</span>
+            <span class="sv-tag">& Other Editing Apps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-r rv right">
+      <div class="trait-box"><span class="t-icon">🎯</span><div class="t-name">Self-Motivated</div><div class="t-desc">I set goals and chase them — focused, consistent, and always moving forward</div></div>
+      <div class="trait-box"><span class="t-icon">🌊</span><div class="t-name">Flexible & Adaptable</div><div class="t-desc">Open to any brief, style, or audience — I adapt quickly and creatively</div></div>
+      <div class="trait-box"><span class="t-icon">☀️</span><div class="t-name">Optimistic</div><div class="t-desc">Positive energy in every project — I see opportunity in every challenge</div></div>
+      <div class="trait-box"><span class="t-icon">✨</span><div class="t-name">Always Learning</div><div class="t-desc">Constantly exploring new AI tools, styles, and storytelling techniques</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="rv">
+    <div class="contact-eyebrow">Let's Work Together</div>
+    <h2 class="contact-title">Hire Me<br><em>Today</em></h2>
+    <p class="contact-sub">Looking for AI story content, affiliate reels, video editing, or social media content? Let's connect and create something great.</p>
+  </div>
+  <div class="cboxes stagger">
+    <a class="cbox" href="https://www.instagram.com/velouratwist" target="_blank">
+      <span class="cbox-icon">📸</span>
+      <span class="cbox-lbl">Instagram</span>
+      <span class="cbox-val">@velouratwist</span>
+    </a>
+    <a class="cbox" href="mailto:svaishnupriya@gmail.com">
+      <span class="cbox-icon">✉️</span>
+      <span class="cbox-lbl">Email</span>
+      <span class="cbox-val">svaishnupriya@gmail.com</span>
+    </a>
+    <a class="cbox" href="https://wa.me/918270042924" target="_blank">
+      <span class="cbox-icon">💬</span>
+      <span class="cbox-lbl">WhatsApp</span>
+      <span class="cbox-val">+91 82700 42924</span>
+    </a>
+    <a class="cbox" href="https://www.instagram.com/velouratwist" target="_blank">
+      <span class="cbox-icon">📿</span>
+      <span class="cbox-lbl">Bracelet Shop</span>
+      <span class="cbox-val">Veloura Twist</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">Vaishnu<span>priya S</span></div>
+  <div class="f-copy">© 2026 · AI Creator & Storyteller · All Rights Reserved</div>
+</footer>
+
+<script>
+// Cursor
+const dot = document.getElementById('dot');
+const ring = document.getElementById('ring');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px'; dot.style.top = e.clientY + 'px';
+  setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 80);
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { ring.style.width='48px'; ring.style.height='48px'; ring.style.borderColor='rgba(26,22,18,.5)'; });
+  el.addEventListener('mouseleave', () => { ring.style.width='32px'; ring.style.height='32px'; ring.style.borderColor='rgba(26,22,18,.3)'; });
+});
+
+// Nav
+window.addEventListener('scroll', () => document.getElementById('nav').classList.toggle('stuck', window.scrollY > 60));
+
+// Reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'), i*80); });
+}, {threshold:0.1});
+document.querySelectorAll('.rv,.stagger').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
